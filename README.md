@@ -3,6 +3,8 @@
 The website of WTK UI, a GTK-inspired UI kit you copy into your project instead of installing.
 Built with Astro, Starlight, React and Tailwind CSS 4.
 
+![A settings window built with WTK UI: a header bar, a sidebar, switches, a slider, a text field and a button](resources/screenshot.png)
+
 ## Commands
 
 | Command | Action |
