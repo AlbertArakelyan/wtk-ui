@@ -1,0 +1,29 @@
+---
+title: EmptyState
+description: A centered message for an empty page or section.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { EmptyStateBasic } from '../../../../demos/EmptyStateBasic'
+
+## Example
+
+<Example name="EmptyStateBasic">
+  <EmptyStateBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="EmptyState" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | Required | Main text |
+| `icon` | `LucideIcon` |  | Large icon above the title |
+| `description` | `ReactNode` |  | Dim text under the title |
+| `children` | `ReactNode` |  | Actions under the text |
+
+It also takes the native props of a `div`.

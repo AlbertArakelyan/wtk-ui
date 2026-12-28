@@ -1,0 +1,31 @@
+---
+title: HeaderBar
+description: The top bar of a window or page.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { HeaderBarBasic } from '../../../../demos/HeaderBarBasic'
+
+## Example
+
+The title stays centered, with room for actions on both sides.
+
+<Example name="HeaderBarBasic">
+  <HeaderBarBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="HeaderBar" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` |  | Centered title |
+| `subtitle` | `ReactNode` |  | Smaller text under the title |
+| `start` | `ReactNode` |  | Content on the left |
+| `end` | `ReactNode` |  | Content on the right |
+
+It also takes the native props of a `header`.

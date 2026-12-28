@@ -1,23 +1,85 @@
+---
+// Layout of the custom pages. The docs and the blog use Starlight's own.
+import '@fontsource/inter/400.css'
+import '@fontsource/inter/700.css'
+import '@fontsource/inter/800.css'
+import '../styles/site.css'
+import { ThemeToggle } from '../components/site/ThemeToggle'
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+
+const links = [
+  { href: '/docs/', label: 'Docs' },
+  { href: '/docs/setup/', label: 'Setup' },
+  { href: '/colors/', label: 'Colors' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/about/', label: 'About' }
+]
+const path = Astro.url.pathname.replace(/\/?$/, '/')
+const linkClass =
+  'rounded-button px-2.5 py-1.5 text-body transition-colors duration-150 hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-accent/50'
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script is:inline>
+      // Runs before the page is drawn. Shares the saved choice with the docs, where an empty
+      // value means "follow the system" and no value means it was never set.
+      ;(() => {
+        let saved = null
+        try {
+          saved = localStorage.getItem('starlight-theme')
+        } catch {}
+        const system = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = saved === '' ? system : (saved ?? 'dark')
+      })()
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <header class="border-b border-separator bg-header">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:px-6">
+        <a href="/" class="flex items-center gap-2 text-title-4">
+          <img src="/favicon.svg" alt="" width="24" height="24" />
+          WTK UI
+        </a>
+        <nav
+          aria-label="Main"
+          class="order-last -mx-2.5 flex w-full flex-wrap sm:order-none sm:mx-0 sm:ml-auto sm:w-auto"
+        >
+          {
+            links.map(({ href, label }) => (
+              <a
+                href={href}
+                aria-current={path === href ? 'page' : undefined}
+                class:list={[linkClass, path === href && 'bg-fg/10 font-bold']}
+              >
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="ml-auto sm:ml-0"><ThemeToggle client:load /></div>
+      </div>
+    </header>
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6 sm:py-16">
+      <slot />
+    </main>
+    <footer class="border-t border-separator">
+      <p class="mx-auto max-w-5xl px-4 py-6 text-body text-fg-dim sm:px-6">
+        WTK UI is an independent project, not affiliated with GTK or GNOME. Free to use under
+        the MIT license.
+      </p>
+    </footer>
+  </body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

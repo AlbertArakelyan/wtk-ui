@@ -1,0 +1,36 @@
+---
+title: ConfirmationModal
+description: Asks before something happens.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { ConfirmationModalBasic } from '../../../../demos/ConfirmationModalBasic'
+
+## Example
+
+Say what will happen, and name the action on the button.
+
+<Example name="ConfirmationModalBasic">
+  <ConfirmationModalBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="ConfirmationModal" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `isOpen` | `boolean` | Required | Whether the dialog is shown |
+| `message` | `ReactNode` | Required | What the user is confirming |
+| `onConfirm` | `() => void` | Required | Called by the confirm button |
+| `onCancel` | `() => void` | Required | Called by the cancel button, Escape and a click outside |
+| `title` | `string` | `Are you sure?` | Title at the top |
+| `confirmLabel` | `string` | `Confirm` | Text on the confirm button |
+| `cancelLabel` | `string` | `Cancel` | Text on the cancel button |
+| `confirmVariant` | `ButtonVariant` | `accent` | Look of the confirm button |
+| `isLoading` | `boolean` | `false` | Turns off both buttons |
+
+It also takes the native props of a `div`.

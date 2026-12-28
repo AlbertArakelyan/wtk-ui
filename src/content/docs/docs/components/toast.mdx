@@ -1,0 +1,43 @@
+---
+title: Toast
+description: A short message near the bottom of the window.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { ToastBasic } from '../../../../demos/ToastBasic'
+import { ToasterBasic } from '../../../../demos/ToasterBasic'
+
+## Example
+
+`Toast` is only the message itself. You decide where it sits and when it goes away.
+
+<Example name="ToastBasic">
+  <ToastBasic client:visible />
+</Example>
+
+## With the Toaster
+
+`Toaster` does that part for you. Render it once, then call `showToast` from anywhere. One message shows at a time, for 4 seconds, or 8 if it has an action.
+
+<Example name="ToasterBasic">
+  <ToasterBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="Toast" />
+
+For the Toaster, add this one too:
+
+<ComponentCode name="Toaster" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `message` | `ReactNode` | Required | The text |
+| `action` | `{ label, onClick }` |  | A button before the close button, like "Undo" |
+| `onDismiss` | `() => void` |  | Shows a close button when set |
+
+It also takes the native props of a `div`.

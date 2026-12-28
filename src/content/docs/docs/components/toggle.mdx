@@ -1,0 +1,30 @@
+---
+title: Toggle
+description: An on and off switch.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { ToggleBasic } from '../../../../demos/ToggleBasic'
+
+## Example
+
+The parent keeps the state. A toggle is usually the `suffix` of a [Row](/docs/components/boxed-list/).
+
+<Example name="ToggleBasic">
+  <ToggleBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="Toggle" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | Required | Whether it is on |
+| `onCheckedChange` | `(checked: boolean) => void` | Required | Called when the user switches it |
+| `label` | `string` | Required | Accessible name |
+
+It also takes the native props of a `button`.

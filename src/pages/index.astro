@@ -1,11 +1,70 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Toaster from '@/components/Toaster'
+import ComponentGrid from '../components/ComponentGrid.astro'
+import ButtonLink from '../components/site/ButtonLink.astro'
+import { Showcase } from '../components/site/Showcase'
+import Layout from '../layouts/Layout.astro'
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const steps = [
+  {
+    title: 'Paste the styles',
+    text: 'A Tailwind config and two CSS files. The setup guide says where each one goes.'
+  },
+  {
+    title: 'Pick your components',
+    text: 'Copy one file at a time from its page, or download them all as a zip.'
+  },
+  {
+    title: 'Make them yours',
+    text: 'The code is in your project now. Change a color, a size or a whole component.'
+  }
+]
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="WTK UI: a GTK-inspired UI kit you copy, not install"
+  description="Flat, calm components inspired by GTK. Copy the files into your project and make them yours."
+>
+  <section class="flex flex-col items-center gap-5 text-center">
+    <h1 class="max-w-2xl text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
+      The GTK look, for the web
+    </h1>
+    <p class="max-w-xl text-title-4 font-normal text-balance text-fg-dim">
+      Components you copy into your project. No package to install, and every file is yours to
+      change.
+    </p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <ButtonLink href="/docs/setup/" variant="accent">Set it up</ButtonLink>
+      <ButtonLink href="/docs/#components">See components</ButtonLink>
+    </div>
+    <p class="text-body text-fg-dim">
+      WTK UI isn't tied to React. It's just the first version, and other frameworks are coming soon.
+    </p>
+  </section>
+
+  <section class="mx-auto mt-12 max-w-3xl" aria-label="Demo window">
+    <Showcase client:load />
+  </section>
+
+  <section class="mt-20">
+    <h2 class="text-title-1">How it works</h2>
+    <ol class="mt-6 grid gap-6 sm:grid-cols-3">
+      {
+        steps.map(({ title, text }, i) => (
+          <li class="flex flex-col gap-1">
+            <h3 class="text-title-4">
+              {i + 1}. {title}
+            </h3>
+            <p class="text-body text-fg-dim">{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="mt-20">
+    <h2 class="mb-6 text-title-1">Components</h2>
+    <ComponentGrid />
+  </section>
+  <Toaster client:load />
 </Layout>

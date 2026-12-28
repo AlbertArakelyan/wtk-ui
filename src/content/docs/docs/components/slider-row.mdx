@@ -1,0 +1,33 @@
+---
+title: SliderRow
+description: A list row with a label, a value and a slider.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { SliderRowBasic } from '../../../../demos/SliderRowBasic'
+
+## Example
+
+Place it inside a [BoxedList](/docs/components/boxed-list/).
+
+<Example name="SliderRowBasic">
+  <SliderRowBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="SliderRow" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | Required | Label above the slider and its accessible name |
+| `valueText` | `string` | Required | The value as text, shown on the right |
+| `value` | `number` | Required | The current value |
+| `onValueChange` | `(value: number) => void` | Required | Called when the value changes |
+| `min`, `max`, `step` | `number` | Required | The range and the distance between values |
+| `disabled` | `boolean` |  | Turns the slider off |
+
+It also takes the native props of a `li`.

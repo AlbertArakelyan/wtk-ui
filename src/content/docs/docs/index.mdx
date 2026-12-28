@@ -1,0 +1,35 @@
+---
+title: Introduction
+description: What WTK UI is and how to use it.
+---
+
+import { Aside } from '@astrojs/starlight/components'
+import ComponentGrid from '../../../components/ComponentGrid.astro'
+
+WTK UI is a set of interface components inspired by GTK, the toolkit behind many Linux desktop apps. WTK is short for Web Toolkit.
+
+There is no package to install. You copy the files you want into your project, and from then on they are your code to change.
+
+## How it works
+
+1. Follow the [setup guide](/docs/setup/) once. You paste a Tailwind config and two CSS files.
+2. Open a component below and paste its file into your project. To get them all at once, [download the zip](/docs/setup/#add-the-components).
+3. Change anything you like. The [colors](/colors/), text sizes and corners all live in one file, `theme.css`.
+
+Updates don't arrive on their own. If a component changes here and you want the new version, copy it again.
+
+## Frameworks
+
+<Aside type="note" title="Not only for React">
+  WTK UI is a design that works with any framework. React is only the first version, and support for Vue and other frameworks is coming soon.
+</Aside>
+
+The current version needs React 19, TypeScript and Tailwind CSS 4. The styles and [colors](/colors/) don't depend on React, so you can already use them anywhere Tailwind CSS 4 works.
+
+## License
+
+WTK UI is free to use, change and share under the MIT license, also in commercial projects.
+
+## Components
+
+<ComponentGrid />

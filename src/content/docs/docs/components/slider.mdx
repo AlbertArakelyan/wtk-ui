@@ -1,0 +1,33 @@
+---
+title: Slider
+description: Picks a number in a range.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { SliderBasic } from '../../../../demos/SliderBasic'
+
+## Example
+
+The parent keeps the value.
+
+<Example name="SliderBasic">
+  <SliderBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="Slider" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | Required | The current value |
+| `onValueChange` | `(value: number) => void` | Required | Called when the value changes |
+| `label` | `string` | Required | Accessible name |
+| `min` | `number` | `0` | Lowest value |
+| `max` | `number` | `100` | Highest value |
+| `step` | `number` | `1` | Distance between values |
+
+It also takes the native props of an `input`.

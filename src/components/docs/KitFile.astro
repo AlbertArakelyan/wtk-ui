@@ -1,0 +1,17 @@
+---
+import { Code } from '@astrojs/starlight/components'
+import { getKitFile, type FrameworkId } from '../../lib/kit'
+
+interface Props {
+  /** Where the file goes in the user's project. */
+  path: string
+  framework?: FrameworkId
+}
+
+const { path, framework = 'react' } = Astro.props
+const file = getKitFile(framework, path)
+---
+
+<div class="kit-code">
+  <Code code={file.code.trim()} lang={path.split('.').at(-1) as 'tsx'} title={path} />
+</div>

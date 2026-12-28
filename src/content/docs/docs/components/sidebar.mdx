@@ -1,0 +1,41 @@
+---
+title: Sidebar
+description: A side list for navigation.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { SidebarBasic } from '../../../../demos/SidebarBasic'
+
+## Example
+
+Fill it with `SidebarRow` items.
+
+<Example name="SidebarBasic">
+  <SidebarBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="Sidebar" />
+
+## Props
+
+### Sidebar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `heading` | `ReactNode` |  | Small heading above the rows |
+
+### SidebarRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | Required | Main text |
+| `subtitle` | `ReactNode` |  | Smaller text under the label |
+| `icon` | `LucideIcon` |  | Icon on the left |
+| `selected` | `boolean` | `false` | Marks the current row |
+| `suffix` | `ReactNode` |  | Content on the right, like a count |
+| `action` | `ReactNode` |  | A separate control, shown on hover, focus and selection |
+
+`Sidebar` also takes the native props of a `nav`, and `SidebarRow` those of a `button`.

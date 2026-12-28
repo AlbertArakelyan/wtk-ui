@@ -1,0 +1,29 @@
+---
+title: Input
+description: A single-line text field.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { InputBasic } from '../../../../demos/InputBasic'
+
+## Example
+
+Without a visible `label`, pass an `aria-label`. `className` goes on the wrapper, all other props go on the input.
+
+<Example name="InputBasic">
+  <InputBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="Input" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Label above the field |
+| `icon` | `LucideIcon` |  | Icon inside the field, on the left |
+
+It also takes the native props of an `input`.

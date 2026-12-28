@@ -1,0 +1,47 @@
+---
+title: Button
+description: Any button with text.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { ButtonVariants } from '../../../../demos/ButtonVariants'
+import { ButtonShapes } from '../../../../demos/ButtonShapes'
+import { ButtonCompact } from '../../../../demos/ButtonCompact'
+
+## Variants
+
+Use `accent` for the one main action of a section and `danger` for deleting.
+
+<Example name="ButtonVariants">
+  <ButtonVariants client:visible />
+</Example>
+
+## Pill and icons
+
+`pill` is for big standalone actions. Put an icon next to the text to show it.
+
+<Example name="ButtonShapes">
+  <ButtonShapes client:visible />
+</Example>
+
+## Compact
+
+Inside a container with `data-density="compact"`, controls get smaller. This works for most components in the kit.
+
+<Example name="ButtonCompact">
+  <ButtonCompact client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="Button" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `default`, `accent`, `danger`, `flat` | `default` | The look of the button |
+| `pill` | `boolean` | `false` | Fully rounded with wider padding |
+
+It also takes the native props of a `button`.

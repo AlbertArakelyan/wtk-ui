@@ -1,0 +1,29 @@
+---
+title: ProgressBar
+description: Shows how far a task has come.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { ProgressBarBasic } from '../../../../demos/ProgressBarBasic'
+
+## Example
+
+If you don't know the progress, use a [Spinner](/docs/components/spinner/).
+
+<Example name="ProgressBarBasic">
+  <ProgressBarBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="ProgressBar" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | Required | Progress from 0 to 1 |
+| `label` | `string` | Required | Accessible name |
+
+It also takes the native props of a `div`.

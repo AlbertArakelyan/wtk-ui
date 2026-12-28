@@ -1,0 +1,56 @@
+---
+import { TabItem, Tabs } from '@astrojs/starlight/components'
+import { findComponent, frameworks, getDependencies, getPackages } from '../../lib/kit'
+import KitFile from './KitFile.astro'
+
+interface Props {
+  /** Component file name without the extension, like "Button". */
+  name: string
+}
+
+const { name } = Astro.props
+const versions = frameworks.flatMap((framework) => {
+  const file = findComponent(framework.id, name)
+  if (!file) return []
+  const dependencies = getDependencies(framework.id, file)
+  return [
+    { framework, file, dependencies, packages: getPackages([file, ...dependencies], framework.id) }
+  ]
+})
+if (versions.length === 0) throw new Error(`No component "${name}" in the kit`)
+---
+
+<Tabs syncKey="framework">
+  {
+    versions.map(({ framework, file, dependencies, packages }) => (
+      <TabItem label={framework.label}>
+        {packages.length > 0 && (
+          <p>
+            Uses{' '}
+            {packages.map((p, i) => (
+              <>
+                {i > 0 && ', '}
+                <code>{p}</code>
+              </>
+            ))}
+            , which you installed during <a href="/docs/setup/">setup</a>.
+          </p>
+        )}
+        <KitFile path={file.path} framework={framework.id} />
+        {dependencies.length > 0 && (
+          <>
+            <p>It also needs these files. Skip the ones you already have.</p>
+            {dependencies.map((d) => (
+              <details>
+                <summary>
+                  <code>{d.path}</code>
+                </summary>
+                <KitFile path={d.path} framework={framework.id} />
+              </details>
+            ))}
+          </>
+        )}
+      </TabItem>
+    ))
+  }
+</Tabs>

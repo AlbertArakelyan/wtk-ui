@@ -1,0 +1,37 @@
+---
+title: BoxedList
+description: A card holding rows with thin lines between them.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { BoxedListBasic } from '../../../../demos/BoxedListBasic'
+
+## Example
+
+Fill it with `Row` items. A row with `onClick` is clickable as a whole, so don't put another control inside it.
+
+<Example name="BoxedListBasic">
+  <BoxedListBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="BoxedList" />
+
+## Props
+
+### Row
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | Required | Main text |
+| `subtitle` | `ReactNode` |  | Smaller text under the title |
+| `icon` | `LucideIcon` |  | Icon on the left |
+| `value` | `ReactNode` |  | Short dim text on the right |
+| `suffix` | `ReactNode` |  | Other content on the right, like a toggle |
+| `onClick` | `() => void` |  | Makes the whole row clickable |
+| `disabled` | `boolean` |  | Dims the row and turns off its click |
+| `wrap` | `boolean` |  | Lets a long title use more lines |
+
+`BoxedList` has no props of its own. It takes the native props of a `ul`, and `Row` those of an `li`.

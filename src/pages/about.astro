@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const link = 'text-accent-fg underline underline-offset-2'
+---
+
+<Layout title="About | WTK UI" description="Where WTK UI comes from and what it is for.">
+  <article class="flex max-w-2xl flex-col gap-4 text-base">
+    <h1 class="text-title-1">About</h1>
+    <p>
+      WTK UI is a UI kit for the web with the look of GTK apps: flat surfaces, subtle fills and one
+      blue accent. WTK is short for Web Toolkit.
+    </p>
+    <p>
+      The components were first made for VocabWisp, a desktop app for learning vocabulary. This site
+      gives them a home, so they can be used in other projects too.
+    </p>
+    <h2 class="mt-4 text-title-3">Why there is no package</h2>
+    <p>
+      A UI kit is something you want to adjust. When the files are in your own project, you can read
+      them, change them and delete what you don't need. The site shows you what to paste and where.
+    </p>
+    <h2 class="mt-4 text-title-3">What's next</h2>
+    <p>
+      WTK UI is not a React kit. React is only the first version, and support for Vue and other
+      frameworks is coming soon. News goes on
+      the <a href="/blog/" class={link}>blog</a>.
+    </p>
+  </article>
+</Layout>

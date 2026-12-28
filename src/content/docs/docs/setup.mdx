@@ -1,0 +1,130 @@
+---
+title: Setup
+description: Add WTK UI to your project with Vite and Tailwind CSS.
+---
+
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components'
+import KitFile from '../../../components/docs/KitFile.astro'
+
+This guide is for React 19 with TypeScript and [Vite](https://vite.dev). Guides for other frameworks are coming soon.
+
+## Prepare the project
+
+<Steps>
+
+1. Create a project, or open one you already have.
+
+   ```sh
+   npm create vite@latest my-app -- --template react-ts
+   ```
+
+2. Install Tailwind CSS and the Lucide icons. These are the only packages the kit uses.
+
+   <Tabs syncKey="pkg">
+     <TabItem label="npm">
+       ```sh
+       npm install tailwindcss @tailwindcss/vite lucide-react
+       ```
+     </TabItem>
+     <TabItem label="yarn">
+       ```sh
+       yarn add tailwindcss @tailwindcss/vite lucide-react
+       ```
+     </TabItem>
+     <TabItem label="pnpm">
+       ```sh
+       pnpm add tailwindcss @tailwindcss/vite lucide-react
+       ```
+     </TabItem>
+   </Tabs>
+
+3. Add the Tailwind plugin to your Vite config.
+
+   ```ts title="vite.config.ts" ins={2,6}
+   import { defineConfig } from 'vite'
+   import tailwindcss from '@tailwindcss/vite'
+   import react from '@vitejs/plugin-react'
+
+   export default defineConfig({
+     plugins: [react(), tailwindcss()]
+   })
+   ```
+
+</Steps>
+
+## Add the styles
+
+Each block shows where its file goes. All three are also in the [zip](#add-the-components).
+
+<Steps>
+
+1. Add the Tailwind config to the root of your project. It is empty on purpose: Tailwind CSS 4 reads the design from `theme.css`, and this file is there for options and plugins you add later.
+
+   <KitFile path="tailwind.config.ts" />
+
+2. Add the design tokens: colors for dark and light mode, text sizes, fonts and corners.
+
+   <KitFile path="src/assets/theme.css" />
+
+3. Add the main stylesheet. It loads Tailwind, the config and the tokens.
+
+   <KitFile path="src/assets/main.css" />
+
+   <Aside type="tip" title="Building a desktop app?">
+     With Tauri or Electron, you may want a window that doesn't scroll and text that can't be selected. Add `overflow: hidden` and `user-select: none` to the `body` rule.
+   </Aside>
+
+4. Import the main stylesheet where your app starts, and remove the import of the `index.css` that Vite created.
+
+   ```tsx title="src/main.tsx" del={3} ins={4}
+   import { StrictMode } from 'react'
+   import { createRoot } from 'react-dom/client'
+   import './index.css'
+   import './assets/main.css'
+   import App from './App.tsx'
+
+   createRoot(document.getElementById('root')!).render(
+     <StrictMode>
+       <App />
+     </StrictMode>
+   )
+   ```
+
+</Steps>
+
+## Add the components
+
+You can add them in two ways:
+
+- **All of them:** <a href="/downloads/wtk-ui-react.zip" download>download wtk-ui-react.zip</a> and extract it into the root of your project. It holds every component, the styles above and the helpers, already in the right folders.
+- **Only what you need:** open a component in the sidebar and paste its file. Every component also needs this small helper:
+
+<KitFile path="src/components/UI/cx.ts" />
+
+## Try it
+
+```tsx title="src/App.tsx"
+import { Button } from './components/UI/Button'
+
+export default function App() {
+  return (
+    <div className="p-6">
+      <Button variant="accent">It works</Button>
+    </div>
+  )
+}
+```
+
+## Dark and light mode
+
+Dark is the default. Light mode is on when the `html` element has `data-theme="light"`, and every color switches on its own. You never need `dark:` classes for colors.
+
+This optional helper sets the attribute and remembers the choice:
+
+<KitFile path="src/lib/theme.ts" />
+
+Call `initTheme()` in `src/main.tsx` before rendering, and `setTheme('light')` or `setTheme('dark')` from your own switch.
+
+## Font
+
+The kit asks for Inter and falls back to the system font. To make sure everyone sees Inter, load it yourself, for example with [Fontsource](https://fontsource.org/fonts/inter).

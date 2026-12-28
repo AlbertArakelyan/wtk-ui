@@ -1,0 +1,22 @@
+---
+import { Code, TabItem, Tabs } from '@astrojs/starlight/components'
+import { getDemoCode } from '../../lib/kit'
+
+interface Props {
+  /** File name in src/demos, without the extension. Pass the same demo as the child. */
+  name: string
+}
+
+const { name } = Astro.props
+---
+
+<Tabs>
+  <TabItem label="Preview">
+    <div class="kit-preview not-content rounded-card bg-window p-6 text-fg ring-1 ring-border">
+      <slot />
+    </div>
+  </TabItem>
+  <TabItem label="Code">
+    <Code code={getDemoCode(name)} lang="tsx" />
+  </TabItem>
+</Tabs>

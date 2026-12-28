@@ -1,0 +1,41 @@
+---
+title: IconButton
+description: A button with only an icon.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { IconButtonVariants } from '../../../../demos/IconButtonVariants'
+import { IconButtonPressed } from '../../../../demos/IconButtonPressed'
+
+## Variants
+
+The `label` is required. It becomes the tooltip and the name screen readers use.
+
+<Example name="IconButtonVariants">
+  <IconButtonVariants client:visible />
+</Example>
+
+## Pressed
+
+Use `pressed` for buttons that switch something on and off.
+
+<Example name="IconButtonPressed">
+  <IconButtonPressed client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="IconButton" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `LucideIcon` | Required | The icon to show |
+| `label` | `string` | Required | Tooltip and accessible name |
+| `variant` | `flat`, `default`, `accent` | `flat` | The look of the button |
+| `circular` | `boolean` | `false` | Makes the button round |
+| `pressed` | `boolean` |  | Shows the button as switched on |
+
+It also takes the native props of a `button`.

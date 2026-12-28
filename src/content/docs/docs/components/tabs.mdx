@@ -1,0 +1,42 @@
+---
+title: Tabs
+description: Switches between views.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { TabsBasic } from '../../../../demos/TabsBasic'
+
+## Example
+
+It only draws the tabs. You render the view that belongs to the current value.
+
+<Example name="TabsBasic">
+  <TabsBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="Tabs" />
+
+## Props
+
+### Tabs
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `TabItem[]` | Required | The tabs |
+| `value` | `string` | Required | The open tab |
+| `onValueChange` | `(value) => void` | Required | Called when another tab is opened |
+| `label` | `string` | Required | Accessible name of the tab list |
+
+### TabItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | Required | Identifies the tab |
+| `label` | `string` | Required | Text on the tab |
+| `icon` | `LucideIcon` |  | Icon before the text |
+| `disabled` | `boolean` |  | Turns the tab off |
+
+`Tabs` also takes the native props of a `div`.

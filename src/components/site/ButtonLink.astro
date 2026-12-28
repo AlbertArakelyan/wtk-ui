@@ -1,0 +1,23 @@
+---
+// A link that looks like the kit's pill Button, which can only be a button element.
+interface Props {
+  href: string
+  variant?: 'default' | 'accent'
+}
+
+const { href, variant = 'default' } = Astro.props
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex h-[34px] items-center justify-center rounded-full px-8 text-body font-bold whitespace-nowrap',
+    'transition-colors duration-150',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent/50',
+    variant === 'accent'
+      ? 'bg-accent text-white hover:bg-accent/90 active:bg-accent/80'
+      : 'bg-fg/10 text-fg hover:bg-fg/15 active:bg-fg/30'
+  ]}
+>
+  <slot />
+</a>

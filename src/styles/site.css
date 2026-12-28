@@ -1,0 +1,12 @@
+/* Styles for the custom pages (landing, colors, about). The docs use docs.css. */
+@import 'tailwindcss';
+@import '../../kit/react/src/assets/theme.css';
+
+@layer base {
+  body {
+    background-color: var(--color-window);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}

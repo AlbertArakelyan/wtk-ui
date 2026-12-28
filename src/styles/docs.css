@@ -1,0 +1,72 @@
+/* Styles for the Starlight pages (docs and blog). The other pages use site.css. */
+@layer base, starlight, theme, components, utilities;
+
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '../../kit/react/src/assets/theme.css';
+
+/* Starlight's own palette, matched to the kit's surfaces and accent. */
+@theme {
+  --color-gray-100: #f2f2f4;
+  --color-gray-200: #e4e4e8;
+  --color-gray-300: #c6c6cc;
+  --color-gray-400: #a3a3ab;
+  --color-gray-500: #6a6a72;
+  --color-gray-600: #5a5a62;
+  --color-gray-700: #3d3d42;
+  --color-gray-800: #2e2e32;
+  --color-gray-900: #222226;
+  --color-accent-200: #a9cbf5;
+  --color-accent-600: #1c6bcb;
+  --color-accent-900: #12407a;
+  --color-accent-950: #16355f;
+}
+
+/* The parts of Tailwind's Preflight the components count on. Starlight pages don't load
+   Preflight, so without this the browser's own button and list styles show through. */
+@layer components {
+  .kit-preview {
+    line-height: 1.5;
+
+    button,
+    input,
+    textarea {
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      background-color: transparent;
+      color: inherit;
+      font: inherit;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    h2,
+    p {
+      margin: 0;
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    svg {
+      display: block;
+    }
+  }
+}
+
+/* Long files scroll inside their block instead of filling the page. */
+.kit-code pre {
+  max-height: 30rem;
+  overflow: auto;
+}
+
+/* Starlight keeps the content below its header and sidebar. An open demo dialog has to cover them. */
+.main-pane:has(.kit-preview [role='dialog']) {
+  position: relative;
+  z-index: 30;
+}

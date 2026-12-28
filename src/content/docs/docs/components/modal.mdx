@@ -1,0 +1,31 @@
+---
+title: Modal
+description: A dialog on top of a dimmed page.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { ModalBasic } from '../../../../demos/ModalBasic'
+
+## Example
+
+It closes with its close button, Escape and a click outside. Leave out `onClose` to turn off all three.
+
+<Example name="ModalBasic">
+  <ModalBasic client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="Modal" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `isOpen` | `boolean` | Required | Whether the dialog is shown |
+| `title` | `ReactNode` | Required | Title at the top |
+| `onClose` | `() => void` |  | Called when the user closes it |
+| `actions` | `ReactNode` |  | Buttons at the bottom, the main one last |
+
+It also takes the native props of a `div`.

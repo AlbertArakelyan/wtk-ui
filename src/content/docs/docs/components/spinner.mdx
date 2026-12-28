@@ -1,0 +1,29 @@
+---
+title: Spinner
+description: Shows that something is loading.
+---
+
+import ComponentCode from '../../../../components/docs/ComponentCode.astro'
+import Example from '../../../../components/docs/Example.astro'
+import { SpinnerSizes } from '../../../../demos/SpinnerSizes'
+
+## Sizes
+
+It takes the text color of its parent.
+
+<Example name="SpinnerSizes">
+  <SpinnerSizes client:visible />
+</Example>
+
+## Code
+
+<ComponentCode name="Spinner" />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `small`, `large` | `small` | 16px or 32px |
+| `label` | `string` | `Loading` | Read by screen readers |
+
+It also takes the native props of a `span`.

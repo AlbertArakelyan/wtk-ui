@@ -1,0 +1,32 @@
+---
+import Toaster from '@/components/Toaster'
+import { ColorTable } from '../components/site/ColorTable'
+import Layout from '../layouts/Layout.astro'
+import { getColorGroups } from '../lib/tokens'
+
+const groups = getColorGroups()
+const windowToken = groups.flatMap((g) => g.tokens).find((t) => t.name === 'window')
+if (!windowToken) throw new Error('theme.css has no --color-window')
+---
+
+<Layout
+  title="Colors | WTK UI"
+  description="Every color in WTK UI, for dark and light mode. Click one to copy it."
+>
+  <h1 class="text-title-1">Colors</h1>
+  <p class="mt-2 max-w-2xl text-body text-fg-dim">
+    Every color in the kit, for dark and light mode. Click a name or a value to copy it. In
+    Tailwind,{' '}<code class="font-mono whitespace-nowrap">--color-accent</code> becomes{' '}
+    <code class="font-mono whitespace-nowrap">bg-accent</code>,{' '}
+    <code class="font-mono whitespace-nowrap">text-accent</code> and so on.
+  </p>
+  {
+    groups.map(({ title, tokens }) => (
+      <section class="mt-10">
+        <h2 class="mb-3 text-title-4">{title}</h2>
+        <ColorTable client:visible tokens={tokens} window={windowToken} />
+      </section>
+    ))
+  }
+  <Toaster client:load />
+</Layout>
