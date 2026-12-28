@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "ASTRO_TELEMETRY_DISABLED": "1"
+  },
+  "enabledMcpjsonServers": ["astro-docs"],
+  "permissions": {
+    "allow": [
+      "Bash(yarn typecheck)",
+      "Bash(yarn build)",
+      "Bash(yarn -s typecheck)",
+      "Bash(yarn -s build)",
+      "Bash(yarn astro check)",
+      "Bash(yarn astro dev --background)",
+      "Bash(yarn astro dev status)",
+      "Bash(yarn astro dev stop)",
+      "Bash(yarn astro dev logs)",
+      "Bash(node .claude/hooks/check-content.mjs *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "mcp__astro-docs"
+    ],
+    "ask": ["Bash(yarn add *)", "Bash(yarn remove *)", "Bash(yarn upgrade *)", "Bash(git push *)"],
+    "deny": ["Bash(git push --force *)", "Bash(git push -f *)", "Read(./.env)", "Read(./.env.*)", "Read(./.mcp.json)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-bash.mjs\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-files.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-content.mjs\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/checks-on-stop.mjs\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

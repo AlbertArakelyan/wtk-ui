@@ -22,3 +22,10 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Claude Code: personal settings and hook state
+.claude/settings.local.json
+.claude/.state/
+
+# Claude Code: local MCP config, which can hold API keys. Copy .mcp.example.json to .mcp.json
+.mcp.json

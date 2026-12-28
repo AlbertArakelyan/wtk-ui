@@ -8,7 +8,7 @@ Built with Astro, Starlight, React and Tailwind CSS 4.
 | Command | Action |
 | --- | --- |
 | `yarn dev` | Start the dev server at `localhost:4321` |
-| `yarn astro check` | Check types |
+| `yarn typecheck` | Check types |
 | `yarn build` | Build the site to `dist/` |
 | `yarn preview` | Preview the build |
 
