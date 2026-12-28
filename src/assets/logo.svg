@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>WTK UI</title>
+  <path d="M14 0h36a14 14 0 0 1 14 14v2H0v-2A14 14 0 0 1 14 0Z" fill="#1a5fb4"/>
+  <path d="M0 16h64v34a14 14 0 0 1-14 14H14A14 14 0 0 1 0 50Z" fill="#3584e4"/>
+  <circle cx="53" cy="8.5" r="3" fill="#fff"/>
+  <path d="M14 28l9 24 9-20 9 20 9-24" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

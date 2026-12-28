@@ -16,6 +16,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'WTK UI',
+      logo: { src: './src/assets/logo.svg', alt: '' },
       description: 'A GTK-inspired UI kit you copy into your project instead of installing.',
       customCss: [
         '@fontsource/inter/400.css',
