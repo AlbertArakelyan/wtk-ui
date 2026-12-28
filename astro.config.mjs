@@ -12,6 +12,7 @@ const defaultToDark = `try {
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://wtk.albertarakelyan.com',
   integrations: [
     starlight({
       title: 'WTK UI',
